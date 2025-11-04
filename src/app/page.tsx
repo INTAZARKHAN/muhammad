@@ -1,65 +1,196 @@
-import Image from "next/image";
+import React from "react";
 
-export default function Home() {
+const Home = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <section style={styles.section}>
+      {/* Hero Section */}
+      <div style={styles.hero}>
+        <h1 style={styles.heroTitle}>Welcome to Intazar Khan Enterprises</h1>
+        <p style={styles.heroText}>
+          Empowering global growth through innovative business strategies,
+          digital transformation, and cross-border collaboration.
+        </p>
+        <a href="/contact" style={styles.ctaButton}>
+          Get in Touch
+        </a>
+      </div>
+
+      {/* Mission & Vision */}
+      <div style={styles.infoSection}>
+        <h2>Our Mission & Vision</h2>
+        <p>
+          Our mission is to build sustainable international partnerships,
+          accelerate business development, and provide scalable solutions for
+          global enterprises.
+        </p>
+      </div>
+
+      {/* Features Section */}
+      <div style={styles.features}>
+        <h2>What We Offer</h2>
+        <div style={styles.featureGrid}>
+          <div style={styles.featureBox}>
+            <h3>🌍 Global Strategy</h3>
+            <p>
+              Expand your business into new markets with our world-class
+              consulting and partnerships.
+            </p>
+          </div>
+          <div style={styles.featureBox}>
+            <h3>💡 Innovation & Technology</h3>
+            <p>
+              We integrate cutting-edge technology to streamline your business
+              operations across regions.
+            </p>
+          </div>
+          <div style={styles.featureBox}>
+            <h3>🤝 Business Networking</h3>
+            <p>
+              Connect with international investors and industry leaders
+              worldwide.
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      {/* Statistics Section */}
+      <div style={styles.stats}>
+        <div style={styles.statBox}>
+          <h3>50+</h3>
+          <p>Countries Served</p>
         </div>
-      </main>
-    </div>
+        <div style={styles.statBox}>
+          <h3>500+</h3>
+          <p>Global Clients</p>
+        </div>
+        <div style={styles.statBox}>
+          <h3>120+</h3>
+          <p>Successful Projects</p>
+        </div>
+      </div>
+
+      {/* Testimonials */}
+      <div style={styles.testimonials}>
+        <h2>What Our Partners Say</h2>
+        <blockquote style={styles.quote}>
+          “Intazar Khan Enterprises transformed our international expansion
+          strategy and boosted our revenue by 200% within a year.”
+          <br /> — CEO, GlobalTech Solutions
+        </blockquote>
+        <blockquote style={styles.quote}>
+          “Their consultancy and vision helped us set up operations in 5
+          countries seamlessly.”
+          <br /> — Director, EuroTrade Inc.
+        </blockquote>
+      </div>
+
+      {/* CTA */}
+      <div style={styles.ctaSection}>
+        <h2>Ready to Grow Globally?</h2>
+        <p>
+          Partner with us and take your business beyond borders. Let’s shape the
+          future together.
+        </p>
+        <a href="/contact" style={styles.ctaButtonDark}>
+          Contact Our Team
+        </a>
+      </div>
+    </section>
   );
-}
+};
+
+export default Home;
+
+// ✅ Inline Styles
+const styles: { [key: string]: React.CSSProperties } = {
+  section: { fontFamily: "Arial, sans-serif", color: "#222" },
+
+  // Hero Section
+  hero: {
+    background: "linear-gradient(135deg, #003366, #0055aa)",
+    color: "white",
+    textAlign: "center",
+    padding: "4rem 2rem",
+  },
+  heroTitle: { fontSize: "2.5rem", marginBottom: "1rem" },
+  heroText: { maxWidth: "600px", margin: "auto", marginBottom: "2rem" },
+  ctaButton: {
+    backgroundColor: "white",
+    color: "#003366",
+    padding: "0.8rem 1.6rem",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontWeight: "bold",
+  },
+
+  // Mission
+  infoSection: {
+    textAlign: "center",
+    padding: "3rem 1rem",
+    backgroundColor: "#f8fafc",
+  },
+
+  // Features
+  features: {
+    textAlign: "center",
+    padding: "3rem 1rem",
+  },
+  featureGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
+    gap: "1.5rem",
+    marginTop: "1.5rem",
+  },
+  featureBox: {
+    border: "1px solid #ddd",
+    borderRadius: "8px",
+    padding: "1.5rem",
+    backgroundColor: "#fff",
+    boxShadow: "0 2px 5px rgba(0,0,0,0.05)",
+  },
+
+  // Stats
+  stats: {
+    display: "flex",
+    justifyContent: "space-around",
+    flexWrap: "wrap",
+    padding: "2rem 1rem",
+    background: "#002244",
+    color: "white",
+  },
+  statBox: {
+    textAlign: "center",
+    minWidth: "120px",
+    margin: "1rem",
+  },
+
+  // Testimonials
+  testimonials: {
+    textAlign: "center",
+    padding: "3rem 1rem",
+    backgroundColor: "#f4f6f8",
+  },
+  quote: {
+    fontStyle: "italic",
+    maxWidth: "600px",
+    margin: "1rem auto",
+    borderLeft: "4px solid #0055aa",
+    paddingLeft: "1rem",
+  },
+
+  // CTA
+  ctaSection: {
+    textAlign: "center",
+    padding: "3rem 1rem",
+    background: "#003366",
+    color: "white",
+  },
+  ctaButtonDark: {
+    backgroundColor: "white",
+    color: "#003366",
+    padding: "0.8rem 1.6rem",
+    borderRadius: "6px",
+    textDecoration: "none",
+    fontWeight: "bold",
+  },
+};
